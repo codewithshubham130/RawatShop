@@ -47,3 +47,13 @@ The seed script upserts the sample products. Do not run it repeatedly unless you
 - Register a test customer and sign in.
 - Add a product to cart and test checkout only after confirming the database and stock are configured.
 - Keep `.env` files and production secrets out of GitHub.
+
+## 7. Create the first admin account
+1. Deploy the backend and connect MongoDB.
+2. Register a normal account through the website using the email you want as admin.
+3. In Render, open the backend service's **Shell**.
+4. Run the one-time command below, replacing the email with that already-registered account:
+   `ADMIN_EMAIL=you@example.com npm run make-admin`
+5. Sign out and sign in again on the website. Open `/admin`.
+
+Only run this command for an account you control. Do not expose ADMIN_EMAIL or database credentials publicly. Admin access is based on the role stored in MongoDB.
