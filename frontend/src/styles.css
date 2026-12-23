@@ -173,3 +173,7 @@ body{background:#f7f8fc;color:#17213b}
  .market-promo img{height:75px;width:44%}
  .product-image{height:155px;padding:8px}
 }
+
+/* Keep header sign-in label legible on the dark green button */
+.signin-nav-btn{color:#fff!important;background:#173b31!important;opacity:1;font-size:12px;line-height:1.25;min-width:78px;text-align:center}
+.signin-nav-btn:hover{color:#fff!important;background:#285846!important}
