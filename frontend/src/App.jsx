@@ -37,7 +37,7 @@ function App(){
 }
 function Navbar(){
  const {count}=useCart(),{user,logout}=useAuth();const [open,setOpen]=useState(false);const [search,setSearch]=useState('');
- return <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[#fffefa]/95 backdrop-blur"><div className="announcement">Get 20% OFF on your first order! <span>Use code WELCOME20</span></div><div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+ return <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[#fffefa]/95 backdrop-blur"><div className="announcement">A LITTLE SOMETHING GOOD — FREE SHIPPING ABOVE ₹999</div><div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
  <Link to="/" className="brand">rawat<span>shop</span><i>.</i></Link>
  <nav className="hidden items-center gap-8 text-sm font-medium text-stone-600 md:flex"><NavLink to="/">Home</NavLink><NavLink to="/shop">Shop</NavLink><a href="/#story">Our story</a><NavLink to="/sell">Sell with us</NavLink></nav>
  <div className="flex items-center gap-3"><form onSubmit={e=>{e.preventDefault();location.href='/shop?search='+encodeURIComponent(search)}} className="hidden items-center rounded-full bg-stone-100 px-3 py-2 lg:flex"><Search size={16}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Find something..." className="w-36 bg-transparent pl-2 text-xs outline-none"/></form>
