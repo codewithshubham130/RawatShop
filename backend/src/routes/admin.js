@@ -90,6 +90,7 @@ router.patch('/stores/:id/status', async (req, res, next) => {
     if (!parsed.success) return res.status(400).json({ message: 'Invalid store status.' });
     const store = await Store.findByIdAndUpdate(req.params.id, { status: parsed.data.status }, { new: true, runValidators: true });
     if (!store) return res.status(404).json({ message: 'Store not found.' });
+    if (parsed.data.status === 'approved') await User.findByIdAndUpdate(store.owner, { role: 'seller' });
     res.json({ store });
   } catch (e) { next(e); }
 });
